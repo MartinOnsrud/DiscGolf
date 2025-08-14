@@ -1,0 +1,232 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap');
+/* Import custom fonts for a modern look */
+
+
+/* Main page background and font setup */
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    color: #f1f1f1;
+    background: linear-gradient(120deg, #181a1b 0%, #23272a 100%);
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+/* Animated background gradients for a fancy effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200vw;
+    height: 200vh;
+    background: radial-gradient(circle at 60% 40%, #5865f2 0%, transparent 60%),
+                radial-gradient(circle at 20% 80%, #43e97b 0%, transparent 70%),
+                radial-gradient(circle at 80% 80%, #ff6a00 0%, transparent 70%);
+    opacity: 0.12;
+    z-index: 0;
+    pointer-events: none;
+    animation: bgmove 18s linear infinite alternate;
+}
+
+
+/* Animation for moving background gradients */
+@keyframes bgmove {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(10vw, 10vh) scale(1.1); }
+}
+
+/* Main title style */
+h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    letter-spacing: 3px;
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+    color: #fff;
+    text-shadow: 0 0 12px #5865f2, 0 0 32px #23272a;
+}
+
+
+/* Main content card */
+main {
+    max-width: 750px;
+    margin: 2.5rem auto;
+    background: rgba(34, 36, 38, 0.98);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 #5865f2a0, 0 1.5px 8px 0 #181a1b;
+    padding: 2.5rem 2rem 2rem 2rem;
+    position: relative;
+    z-index: 1;
+    border: 1.5px solid #23272a;
+}
+
+section {
+    margin-bottom: 2.5rem;
+}
+
+
+/* Group for date input */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+
+/* Form styling for add round */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    background: rgba(35, 39, 42, 0.85);
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    box-shadow: 0 2px 12px 0 #5865f2a0;
+    border: 1px solid #23272a;
+}
+
+
+/* Input styles for all fields */
+input[type="date"], input[type="number"], input[type="text"], .hole-input {
+    background: #23272a;
+    color: #f1f1f1;
+    border: 1.5px solid #5865f2;
+    border-radius: 8px;
+    padding: 0.7rem;
+    font-size: 1.1rem;
+    transition: border 0.2s, box-shadow 0.2s;
+    outline: none;
+    box-shadow: 0 0 0 0 #5865f2;
+}
+input[type="date"]:focus, input[type="number"]:focus, input[type="text"]:focus, .hole-input:focus {
+    border: 1.5px solid #43e97b;
+    box-shadow: 0 0 8px 0 #43e97b80;
+}
+
+
+/* Button styling for a modern look */
+button {
+    background: linear-gradient(90deg, #5865f2 0%, #43e97b 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.9rem 1.7rem;
+    font-size: 1.1rem;
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 12px 0 #5865f2a0;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    margin-top: 0.5rem;
+}
+button:hover {
+    background: linear-gradient(90deg, #43e97b 0%, #5865f2 100%);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 4px 24px 0 #43e97b80;
+}
+
+
+/* Player input section styles */
+.player-section {
+    margin-bottom: 1.2rem;
+    background: rgba(40, 44, 52, 0.7);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 8px 0 #5865f2a0;
+}
+.player-label {
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+.holes-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+}
+.hole-input {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* Make the table scrollable on small screens */
+.table-container {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+
+/* Table styles for rounds history */
+#rounds-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+    background: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+}
+th, td {
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    font-size: 1.08rem;
+}
+th {
+    background: #181a1b;
+    color: #43e97b;
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #5865f2;
+}
+tr {
+    background: rgba(35, 39, 42, 0.92);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px 0 #5865f2a0;
+    transition: box-shadow 0.3s, transform 0.3s, background 0.3s;
+}
+tr.fancy-new {
+    animation: poprow 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+    background: linear-gradient(90deg, #5865f2 0%, #43e97b 100%);
+    color: #fff;
+    box-shadow: 0 4px 24px 0 #43e97b80;
+    transform: scale(1.03);
+}
+@keyframes poprow {
+    0% { opacity: 0; transform: scale(0.7); }
+    60% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1.03); }
+}
+tr:nth-child(even) {
+    background: rgba(64, 70, 75, 0.85);
+}
+
+
+/* Toast notification styles */
+.toast {
+    position: fixed;
+    bottom: 2.5rem;
+    right: 2.5rem;
+    background: linear-gradient(90deg, #43e97b 0%, #5865f2 100%);
+    color: #fff;
+    padding: 1.1rem 2.2rem;
+    border-radius: 12px;
+    font-size: 1.15rem;
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+    box-shadow: 0 4px 24px 0 #43e97b80;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    animation: toastin 0.5s forwards, toastout 0.5s 2.5s forwards;
+}
+@keyframes toastin {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastout {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}

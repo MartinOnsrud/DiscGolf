@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disc Golf Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Disc Golf Tracker</h1>
+    </header>
+    <main>
+        <!-- Section for adding a new round of disc golf -->
+        <section id="add-round">
+            <h2>Add New Round</h2>
+            <!-- Form to enter the date and scores for each player -->
+            <form id="round-form" autocomplete="on">
+                <div class="form-group">
+                    <label for="date">Date:</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <!-- Player score inputs will be generated here by JavaScript -->
+                <div id="players">
+                    <span class="player-name">You</span>
+                    <span class="player-name">Colleague 1</span>
+                    <span class="player-name">Colleague 2</span>
+                    <span class="player-name">Colleague 3</span>
+                </div>
+                <button type="submit">Add Round</button>
+            </form>
+        </section>
+
+        <!-- Section for displaying the history of all rounds -->
+        <section id="rounds">
+            <h2>Rounds History</h2>
+            <div class="table-container">
+                <!-- Table to show all rounds and scores -->
+                <table id="rounds-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Player</th>
+                            <th>Total</th>
+                            <th>Hole Scores</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rounds will be added by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
